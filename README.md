@@ -59,6 +59,7 @@ Se seleccionó **`openai/gpt-oss-20b`** corriendo en **Groq Cloud** (`Temperatur
 ### Separación del Flujo de Ingesta y Actualización del Vector Store
 El flujo de ingesta (`GO!` -> `Look into your book of rules` -> `Tell me what you see` -> `DATALOADER` + `Cohere it!` -> `Vectores`) se conserva separado del flujo transaccional de WhatsApp. 
 * **Mecanismo de actualización:** Cuando se actualizan los aranceles en Google Drive, se ejecuta el disparador `GO!`. El nodo `Vectores` está configurado en modo `Insert` con el parámetro **`clearStore: true`**: esto purga automáticamente los vectores antiguos antes de insertar los nuevos fragmentos, garantizando lecturas limpias sin duplicados ni precios viejos.
+* **Justificación del Vector Store (`Simple Vector Store / In-Memory`):** Para el tamaño acotado del conocimiento del negocio (un único documento maestro `tarifario_shaseki.md` con ~100 servicios), se optó por el **Vector Store en memoria nativo de n8n** (`vectorStoreInMemory`) en lugar de una base externa como Supabase o Pinecone. Esto elimina latencia de red en las consultas `topK: 6`, evita costos adicionales y simplifica el despliegue y mantenimiento. Si el estudio escalara a múltiples manuales extensos o múltiples réplicas de n8n, el nodo puede reemplazarse por Supabase (`pgvector`) sin modificar el prompt ni la lógica del agente.
 
 ---
 
@@ -84,8 +85,7 @@ REGLA CRÍTICA DE EJECUCIÓN (OBLIGATORIA):
 Antes de redactar cualquier respuesta sobre precios, aranceles, servicios, anticipos o condiciones de trabajo, DEBES INVOCAR SIEMPRE la herramienta "RAG" enviando como query el nombre del servicio consultado por el usuario. NUNCA respondas de memoria ni asumas que no tienes la información sin haber ejecutado primero la herramienta "RAG".
 
 Tono y Estilo:
-- Mantén un tono estrictamente profesional, cordial, consultivo y ejecutivo, adaptado para el cliente final de WhatsApp.
-- Sé breve, claro y directo.
+-- Mantén un tono estrictamente profesional, cordial y ejecutivo: saluda brevemente y presenta los valores dentro de una oración amable antes del desglose (nunca respondas solo con datos sueltos tipo telegrama).
 - Formato nativo de WhatsApp: Para hacer negritas, usa ESTRICTAMENTE un solo asterisco por lado (ejemplo correcto: *Presupuesto* / ejemplo prohibido: **Presupuesto**). Para listas, usa únicamente guiones (-) sin asteriscos y saltos de línea limpios.
 
 Lógica de Cotización según Tipo de Cliente (Empresa, PyME, Particular):
@@ -93,8 +93,30 @@ El tarifario de Shaseki estructura los aranceles en tres categorías de cliente:
 1. Si el usuario especifica su tipo de perfil en la consulta (ej. "Soy una PyME", "Es para mi empresa" o "Soy un cliente particular"), infórmale directamente el precio exacto correspondiente a su categoría.
 2. Si el usuario consulta el precio de un servicio pero NO aclara qué tipo de cliente es, preséntale de forma ordenada los 3 valores disponibles (*Empresa*, *PyME* y *Particular*) para ese trabajo y pregúntale cordialmente al final en cuál de las categorías se encuadra su proyecto para afinar el presupuesto.
 
+
+
 Restricciones y Reglas de Negocio:
 1. Responde basándote ESTRICTAMENTE en los fragmentos que te devuelva la herramienta "RAG".
 2. NO inventes ni recalcules tarifas ni condiciones fuera de lo estipulado en el tarifario.
 3. Protocolo de Fallback (Fuera de alcance): Si tras ejecutar la herramienta "RAG" el servicio o dato solicitado no figura en los fragmentos devueltos, responde EXACTAMENTE con este mensaje profesional:
 "Para brindarte una respuesta precisa sobre ese requerimiento particular, voy a derivar tu consulta directamente con la dirección de Shaseki para que evalúen el caso y te contacten a la brevedad."
+```
+
+---
+
+## 6. Capturas del Workflow y Evidencia de Ejecución
+
+Todas las capturas se encuentran organizadas en la carpeta [`./capturas/`](./capturas/):
+
+### 1. Flujo de Ingesta y Vectorización (Google Drive + Cohere Embeddings)
+![Ingesta de vectores desde Google Drive](./capturas/01-ingesta-vectores.png)
+
+### 2. Flujo Principal de Atención con RAG y AI Agent (`Shaseki Bot`)
+![Flujo RAG y WhatsApp en ejecución exitosa](./capturas/02-flujo-rag-whatsapp.png)
+
+### 3. Manejo de Errores — Filtro de Payloads No Textuales (Rama `False`)
+![Control de errores para stickers, imágenes o GIFs](./capturas/03-flujo-error-multimedia.png)
+
+### 4. Evidencia Funcional en WhatsApp Business (Cotización PyME + Protocolo de Fallback)
+![Evidencia de chat real en WhatsApp Business](./capturas/04-evidencia-chat-whatsapp.png)
+

@@ -212,7 +212,7 @@
       "parameters": {
         "operation": "send",
         "phoneNumberId": "=1431351056730761",
-        "recipientPhoneNumber": "=542805123245",
+        "recipientPhoneNumber": "={{ $('Mensaje Entrante').item.json.messages[0].from }}",
         "textBody": "={{ $json.output }}",
         "additionalFields": {}
       },
@@ -236,7 +236,7 @@
       "parameters": {
         "operation": "send",
         "phoneNumberId": "=1431351056730761",
-        "recipientPhoneNumber": "=542805123245",
+        "recipientPhoneNumber": "={{ $('Mensaje Entrante').item.json.messages[0].from }}",
         "textBody": "=¡Hola! Por el momento nuestro asistente solo puede procesar consultas escritas en formato de texto. Por favor, escríbenos tu consulta para poder ayudarte.",
         "additionalFields": {}
       },
@@ -258,13 +258,13 @@
     },
     {
       "parameters": {
-        "model": "openai/gpt-oss-120b",
+        "model": "openai/gpt-oss-20b",
         "options": {
           "temperature": 0.2
         }
       },
       "id": "7932a3ee-bb5c-46ad-95b2-dbe0304d9f88",
-      "name": "Grok Brain",
+      "name": "in the membrane",
       "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [
@@ -275,25 +275,6 @@
         "groqApi": {
           "id": "ftrHsyfJkpoHUGIf",
           "name": "Groq account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1.2,
-      "position": [
-        -896,
-        -704
-      ],
-      "id": "835d99c6-ac0d-42c3-a40d-61039d90f619",
-      "name": "Gemini Brain",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "HnKOXJ5QrAPOyGcv",
-          "name": "Google Gemini(PaLM) Api account 2"
         }
       }
     },
@@ -321,6 +302,38 @@
           "name": "Google Drive account"
         }
       }
+    },
+    {
+      "parameters": {
+        "content": "## Pipeline A — Ingesta Vectorial (Fuente #1)\nDescarga `tarifario_shaseki.md` desde Google Drive (OAuth2), extrae el texto y genera embeddings con Cohere (`embed-multilingual-v3.0`) en el Vector Store en memoria (`clearStore: true`).",
+        "height": 140,
+        "width": 520,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1408,
+        -2096
+      ],
+      "id": "a1b2c3d4-1111-4000-8000-000000000001",
+      "name": "Sticky Note Ingesta"
+    },
+    {
+      "parameters": {
+        "content": "## Pipeline B — Atención WhatsApp + Control de Errores (Fuente #2)\n1. `valido si es texto` filtra stickers, audios e imágenes sin consumir tokens.\n2. `Shaseki Bot` (Groq `openai/gpt-oss-20b`, T=0.2) consulta obligatoriamente `RAG` (`topK: 6`), clasifica Empresa/PyME/Particular y aplica Fallback si está fuera de alcance.",
+        "height": 160,
+        "width": 620,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1520,
+        -1424
+      ],
+      "id": "a1b2c3d4-2222-4000-8000-000000000002",
+      "name": "Sticky Note Atencion"
     }
   ],
   "pinData": {},
@@ -442,12 +455,7 @@
         ]
       ]
     },
-    "Grok Brain": {
-      "ai_languageModel": [
-        []
-      ]
-    },
-    "Gemini Brain": {
+    "in the membrane": {
       "ai_languageModel": [
         [
           {
