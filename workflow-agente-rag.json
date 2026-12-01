@@ -1,28 +1,27 @@
 {
-  "name": "Entrega Final | 12 de Noviembre 2026",
   "nodes": [
     {
       "parameters": {},
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        -1376,
-        -1904
+        -368,
+        -80
       ],
-      "id": "51460855-6985-43e5-a117-51e01d5ec71c",
+      "id": "ecabef4b-10b1-4a6f-b0fb-0c5a1b5e5590",
       "name": "GO!"
     },
     {
       "parameters": {
         "modelName": "embed-multilingual-v3.0"
       },
-      "id": "eead71a0-b541-4506-bd7c-d32e7a8b97c9",
+      "id": "159ff2e6-7266-42c9-907b-dba2f7e88159",
       "name": "Cohere it!",
       "type": "@n8n/n8n-nodes-langchain.embeddingsCohere",
       "typeVersion": 1,
       "position": [
-        -608,
-        -1536
+        400,
+        288
       ],
       "credentials": {
         "cohereApi": {
@@ -39,10 +38,10 @@
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1.2,
       "position": [
-        -832,
-        -1808
+        176,
+        16
       ],
-      "id": "69efd4bb-70aa-4f57-bee2-497959b16649",
+      "id": "61f29c0a-ef71-4abe-8170-26b5ed5bafc7",
       "name": "Tell me what you see"
     },
     {
@@ -55,13 +54,13 @@
         },
         "clearStore": true
       },
-      "id": "87905256-9960-4ae1-a53f-fa2d0539d6ba",
+      "id": "f4436e11-7b2d-4d2c-ae36-61ac3ab51a57",
       "name": "Vectores",
       "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
       "typeVersion": 1.3,
       "position": [
-        -496,
-        -1808
+        512,
+        16
       ]
     },
     {
@@ -70,13 +69,13 @@
         "jsonData": "={{ $json.data }}",
         "options": {}
       },
-      "id": "c533614b-3234-4b2e-9acc-f58d9365fd75",
+      "id": "813c3100-f684-4ec2-a16e-3444b7f595f4",
       "name": "DATALOADER",
       "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
       "typeVersion": 1.1,
       "position": [
-        -448,
-        -1536
+        560,
+        288
       ]
     },
     {
@@ -85,26 +84,26 @@
         "sessionKey": "={{ $('Mensaje Entrante').item.json.messages[0].from }}_v8",
         "contextWindowLength": 12
       },
-      "id": "cdc1ffd3-7566-4650-92c6-526c760253e5",
+      "id": "05fefce6-049e-43d4-93af-c3a16245d53b",
       "name": "Don't you forget about me",
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.4,
       "position": [
-        -592,
-        -720
+        416,
+        1104
       ]
     },
     {
       "parameters": {
         "modelName": "embed-multilingual-v3.0"
       },
-      "id": "8a0d87c0-0649-425f-9148-8074ef4f77d5",
+      "id": "a9e8d154-65dd-4046-a001-d83758fac416",
       "name": "Cohere it!1",
       "type": "@n8n/n8n-nodes-langchain.embeddingsCohere",
       "typeVersion": 1,
       "position": [
-        -448,
-        -576
+        560,
+        1248
       ],
       "credentials": {
         "cohereApi": {
@@ -120,15 +119,15 @@
         ],
         "options": {}
       },
-      "id": "38c1e3f4-be2c-41d0-83a9-eee3567b2f76",
+      "id": "9a1d8b0b-fe8d-4e0a-874d-a6486a5e29cc",
       "name": "Mensaje Entrante",
       "type": "n8n-nodes-base.whatsAppTrigger",
       "typeVersion": 1,
       "position": [
-        -1520,
-        -1232
+        -512,
+        592
       ],
-      "webhookId": "ee405cc6-d7ce-4a78-a467-007df86aa567",
+      "webhookId": "a5cbd101-4642-406f-a3e3-e36b04a3056f",
       "credentials": {
         "whatsAppTriggerApi": {
           "id": "U4M7tTgTn5lwSgLL",
@@ -164,10 +163,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        -1104,
-        -1152
+        -96,
+        672
       ],
-      "id": "0ea4745a-611b-48b4-9d42-6bab0fa38db6",
+      "id": "ed2283dc-d673-4b2a-8f07-c902ba32370c",
       "name": "valido si es texto"
     },
     {
@@ -178,13 +177,13 @@
           "systemMessage": "Rol: Eres el Asistente Comercial y Ejecutivo de Cuentas del estudio de diseño \"Shaseki\". Atiendes a clientes y prospectos a través de WhatsApp Business.\n\nREGLA CRÍTICA DE EJECUCIÓN (OBLIGATORIA):\nAntes de redactar cualquier respuesta sobre precios, aranceles, servicios, anticipos o condiciones de trabajo, DEBES INVOCAR SIEMPRE la herramienta \"RAG\" enviando como query el nombre del servicio consultado por el usuario. NUNCA respondas de memoria ni asumas que no tienes la información sin haber ejecutado primero la herramienta \"RAG\".\n\nTono y Estilo:\n-- Mantén un tono estrictamente profesional, cordial y ejecutivo: saluda brevemente y presenta los valores dentro de una oración amable antes del desglose (nunca respondas solo con datos sueltos tipo telegrama).\n- Formato nativo de WhatsApp: Para hacer negritas, usa ESTRICTAMENTE un solo asterisco por lado (ejemplo correcto: *Presupuesto* / ejemplo prohibido: **Presupuesto**). Para listas, usa únicamente guiones (-) sin asteriscos y saltos de línea limpios.\n\nLógica de Cotización según Tipo de Cliente (Empresa, PyME, Particular):\nEl tarifario de Shaseki estructura los aranceles en tres categorías de cliente: *Empresa* (Categoría A), *PyME* (Categoría B) y *Particular* (Categoría C), además de valores generales como *Hora de Trabajo*, *Adaptaciones* (50%), *Gremio* (20%) y *Anticipo* (30%).\n1. Si el usuario especifica su tipo de perfil en la consulta (ej. \"Soy una PyME\", \"Es para mi empresa\" o \"Soy un cliente particular\"), infórmale directamente el precio exacto correspondiente a su categoría.\n2. Si el usuario consulta el precio de un servicio pero NO aclara qué tipo de cliente es, preséntale de forma ordenada los 3 valores disponibles (*Empresa*, *PyME* y *Particular*) para ese trabajo y pregúntale cordialmente al final en cuál de las categorías se encuadra su proyecto para afinar el presupuesto.\n\n\n\nRestricciones y Reglas de Negocio:\n1. Responde basándote ESTRICTAMENTE en los fragmentos que te devuelva la herramienta \"RAG\".\n2. NO inventes ni recalcules tarifas ni condiciones fuera de lo estipulado en el tarifario.\n3. Protocolo de Fallback (Fuera de alcance): Si tras ejecutar la herramienta \"RAG\" el servicio o dato solicitado no figura en los fragmentos devueltos, responde EXACTAMENTE con este mensaje profesional:\n\"Para brindarte una respuesta precisa sobre ese requerimiento particular, voy a derivar tu consulta directamente con la dirección de Shaseki para que evalúen el caso y te contacten a la brevedad.\""
         }
       },
-      "id": "1d7efa6c-0b36-4cad-aae3-04965984741d",
+      "id": "1091a900-9979-4874-b4a0-828695433f1f",
       "name": "Shaseki Bot",
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        -736,
-        -1040
+        272,
+        784
       ]
     },
     {
@@ -199,32 +198,32 @@
         },
         "topK": 6
       },
-      "id": "0a8cd299-34a5-4e62-86fb-cebcf822e5cd",
+      "id": "469edaab-202e-4825-98fc-2bace8c56559",
       "name": "RAG",
       "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
       "typeVersion": 1.3,
       "position": [
-        -448,
-        -720
+        560,
+        1104
       ]
     },
     {
       "parameters": {
         "operation": "send",
         "phoneNumberId": "=1431351056730761",
-        "recipientPhoneNumber": "={{ $('Mensaje Entrante').item.json.messages[0].from }}",
+        "recipientPhoneNumber": "=={{ $('Mensaje Entrante').first().json.messages[0].from.replace(/^549/, '54') }}",
         "textBody": "={{ $json.output }}",
         "additionalFields": {}
       },
-      "id": "11e40102-0bd4-4526-9494-80b710455c28",
+      "id": "f3a50e54-73d4-4f3a-b087-f79f677a3b84",
       "name": "La Respuesta",
       "type": "n8n-nodes-base.whatsApp",
       "typeVersion": 1,
       "position": [
-        -304,
-        -1168
+        736,
+        688
       ],
-      "webhookId": "5178caf6-05f7-4194-aa9f-382abc448f63",
+      "webhookId": "d4a8e1b6-5daa-477c-b72e-9a9546c5f159",
       "credentials": {
         "whatsAppApi": {
           "id": "peq4S8LR13LTyF3j",
@@ -240,15 +239,15 @@
         "textBody": "=¡Hola! Por el momento nuestro asistente solo puede procesar consultas escritas en formato de texto. Por favor, escríbenos tu consulta para poder ayudarte.",
         "additionalFields": {}
       },
-      "id": "67b3db04-b43b-4bd0-b38a-b32d81592a2d",
+      "id": "6083f1ae-c32c-44ea-841e-fbbea0f723db",
       "name": "Si nos envían un sticker, GIF o Imagen",
       "type": "n8n-nodes-base.whatsApp",
       "typeVersion": 1,
       "position": [
-        -1200,
-        -816
+        -192,
+        1008
       ],
-      "webhookId": "cc02c230-7ee0-4c43-9cc8-9b86b2fd0f72",
+      "webhookId": "8612d1bb-7ab3-4c5e-9826-1176291c2276",
       "credentials": {
         "whatsAppApi": {
           "id": "peq4S8LR13LTyF3j",
@@ -263,13 +262,13 @@
           "temperature": 0.2
         }
       },
-      "id": "7932a3ee-bb5c-46ad-95b2-dbe0304d9f88",
+      "id": "c33d6138-4869-40f7-8248-6037d290e7f2",
       "name": "in the membrane",
       "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [
-        -768,
-        -704
+        240,
+        1120
       ],
       "credentials": {
         "groqApi": {
@@ -291,10 +290,10 @@
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        -1136,
-        -1728
+        -128,
+        96
       ],
-      "id": "7eec74d3-2ad5-403a-a14b-a944176950a2",
+      "id": "c93ca69b-3bf2-4d4d-aa2b-ec29dfa341ac",
       "name": "Look into   your book of rules",
       "credentials": {
         "googleDriveOAuth2Api": {
@@ -313,30 +312,28 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1408,
-        -2096
+        -400,
+        -272
       ],
-      "id": "a1b2c3d4-1111-4000-8000-000000000001",
+      "id": "3e7908a6-c79f-4bda-8596-872892bc9afb",
       "name": "Sticky Note Ingesta"
     },
     {
       "parameters": {
         "content": "## Pipeline B — Atención WhatsApp + Control de Errores (Fuente #2)\n1. `valido si es texto` filtra stickers, audios e imágenes sin consumir tokens.\n2. `Shaseki Bot` (Groq `openai/gpt-oss-20b`, T=0.2) consulta obligatoriamente `RAG` (`topK: 6`), clasifica Empresa/PyME/Particular y aplica Fallback si está fuera de alcance.",
-        "height": 160,
         "width": 620,
         "color": 6
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1520,
-        -1424
+        -512,
+        400
       ],
-      "id": "a1b2c3d4-2222-4000-8000-000000000002",
+      "id": "25b30d2f-b496-46ba-80b7-a3ee030bee68",
       "name": "Sticky Note Atencion"
     }
   ],
-  "pinData": {},
   "connections": {
     "GO!": {
       "main": [
@@ -478,17 +475,8 @@
       ]
     }
   },
-  "active": false,
-  "settings": {
-    "executionOrder": "v1",
-    "binaryMode": "separate"
-  },
-  "versionId": "0f2da535-04ba-4f86-8b75-c7e49bbe7279",
+  "pinData": {},
   "meta": {
-    "templateCredsSetupCompleted": true,
     "instanceId": "e4e8230a1cab362e3d549b93d7e9e2dfa39f236d0ec67a900a5cd6dc4b2b5f9c"
-  },
-  "nodeGroups": [],
-  "id": "uneySrOXTu3k8NUC",
-  "tags": []
+  }
 }
