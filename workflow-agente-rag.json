@@ -211,7 +211,7 @@
       "parameters": {
         "operation": "send",
         "phoneNumberId": "=1431351056730761",
-        "recipientPhoneNumber": "=={{ $('Mensaje Entrante').first().json.messages[0].from.replace(/^549/, '54') }}",
+        "recipientPhoneNumber": "={{ $('Mensaje Entrante').first().json.messages[0].from.replace(/^549/, '54') }}",
         "textBody": "={{ $json.output }}",
         "additionalFields": {}
       },
@@ -235,7 +235,7 @@
       "parameters": {
         "operation": "send",
         "phoneNumberId": "=1431351056730761",
-        "recipientPhoneNumber": "={{ $('Mensaje Entrante').item.json.messages[0].from }}",
+        "recipientPhoneNumber": "={{ $('Mensaje Entrante').first().json.messages[0].from.replace(/^549/, '54') }}",
         "textBody": "=¡Hola! Por el momento nuestro asistente solo puede procesar consultas escritas en formato de texto. Por favor, escríbenos tu consulta para poder ayudarte.",
         "additionalFields": {}
       },
@@ -313,20 +313,23 @@
     },
     {
       "parameters": {
-        "options": {}
+        "model": "openai/gpt-oss-20b",
+        "options": {
+          "temperature": 0.2
+        }
       },
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1.2,
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
       "position": [
         272,
         1104
       ],
       "id": "041c71ba-f9db-47b6-8d33-9294c0960f6e",
-      "name": "Google Gemini Chat Model",
+      "name": "in the membrane",
       "credentials": {
-        "googlePalmApi": {
-          "id": "HnKOXJ5QrAPOyGcv",
-          "name": "Google Gemini(PaLM) Api account 2"
+        "groqApi": {
+          "id": "ftrHsyfJkpoHUGIf",
+          "name": "Groq account"
         }
       }
     }
@@ -460,7 +463,7 @@
         ]
       ]
     },
-    "Google Gemini Chat Model": {
+    "in the membrane": {
       "ai_languageModel": [
         [
           {
