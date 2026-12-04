@@ -104,7 +104,7 @@
       "typeVersion": 1,
       "position": [
         560,
-        1248
+        1216
       ],
       "credentials": {
         "cohereApi": {
@@ -212,7 +212,7 @@
       "parameters": {
         "operation": "send",
         "phoneNumberId": "=1431351056730761",
-        "recipientPhoneNumber": "=={{ $('Mensaje Entrante').first().json.messages[0].from.replace(/^549/, '54') }}",
+        "recipientPhoneNumber": "={{ $('Mensaje Entrante').first().json.messages[0].from.replace(/^549/, '54') }}",
         "textBody": "={{ $json.output }}",
         "additionalFields": {}
       },
@@ -236,7 +236,7 @@
       "parameters": {
         "operation": "send",
         "phoneNumberId": "=1431351056730761",
-        "recipientPhoneNumber": "={{ $('Mensaje Entrante').item.json.messages[0].from }}",
+        "recipientPhoneNumber": "={{ $('Mensaje Entrante').first().json.messages[0].from.replace(/^549/, '54') }}",
         "textBody": "=¡Hola! Por el momento nuestro asistente solo puede procesar consultas escritas en formato de texto. Por favor, escríbenos tu consulta para poder ayudarte.",
         "additionalFields": {}
       },
@@ -253,28 +253,6 @@
         "whatsAppApi": {
           "id": "peq4S8LR13LTyF3j",
           "name": "Unnamed credential"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "model": "openai/gpt-oss-20b",
-        "options": {
-          "temperature": 0.2
-        }
-      },
-      "id": "c33d6138-4869-40f7-8248-6037d290e7f2",
-      "name": "in the membrane",
-      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
-      "typeVersion": 1,
-      "position": [
-        240,
-        1120
-      ],
-      "credentials": {
-        "groqApi": {
-          "id": "ftrHsyfJkpoHUGIf",
-          "name": "Groq account"
         }
       }
     },
@@ -333,6 +311,28 @@
       ],
       "id": "25b30d2f-b496-46ba-80b7-a3ee030bee68",
       "name": "Sticky Note Atencion"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        272,
+        1104
+      ],
+      "id": "041c71ba-f9db-47b6-8d33-9294c0960f6e",
+      "name": "in the membrane",
+      "credentials": {
+        "groqApi": {
+          "id": "ftrHsyfJkpoHUGIf",
+          "name": "Groq account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -454,23 +454,23 @@
         ]
       ]
     },
-    "in the membrane": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Shaseki Bot",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Look into   your book of rules": {
       "main": [
         [
           {
             "node": "Tell me what you see",
             "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "in the membrane": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Shaseki Bot",
+            "type": "ai_languageModel",
             "index": 0
           }
         ]
@@ -484,6 +484,7 @@
   },
   "versionId": "6f43063d-39e5-418a-a2f0-d78c5d8a6b60",
   "meta": {
+    "templateCredsSetupCompleted": true,
     "instanceId": "e4e8230a1cab362e3d549b93d7e9e2dfa39f236d0ec67a900a5cd6dc4b2b5f9c"
   },
   "nodeGroups": [],
