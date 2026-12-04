@@ -1,4 +1,5 @@
 {
+  "name": "Entrega Final | 12 de Noviembre 2026",
   "nodes": [
     {
       "parameters": {},
@@ -331,6 +332,7 @@
       }
     }
   ],
+  "pinData": {},
   "connections": {
     "GO!": {
       "main": [
@@ -472,9 +474,17 @@
       ]
     }
   },
-  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5a7d1081-e14a-48b3-b82e-7ba00a483315",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "e4e8230a1cab362e3d549b93d7e9e2dfa39f236d0ec67a900a5cd6dc4b2b5f9c"
-  }
+  },
+  "nodeGroups": [],
+  "id": "HUS9tHUhaHaMu3jE",
+  "tags": []
 }
