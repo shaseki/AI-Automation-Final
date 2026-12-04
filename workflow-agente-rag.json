@@ -1,4 +1,5 @@
 {
+  "name": "Entrega Final | 12 de Noviembre 2026",
   "nodes": [
     {
       "parameters": {},
@@ -67,7 +68,6 @@
       "parameters": {
         "jsonMode": "expressionData",
         "jsonData": "={{ $json.data }}",
-        "textSplittingMode": "custom",
         "options": {}
       },
       "id": "813c3100-f684-4ec2-a16e-3444b7f595f4",
@@ -78,21 +78,6 @@
         560,
         288
       ]
-    },
-    {
-      "parameters": {
-        "chunkSize": 1000,
-        "chunkOverlap": 150,
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
-      "typeVersion": 1,
-      "position": [
-        656,
-        464
-      ],
-      "id": "7a8b9c0d-1234-4567-89ab-cdef01234567",
-      "name": "Text Splitter"
     },
     {
       "parameters": {
@@ -140,8 +125,8 @@
       "type": "n8n-nodes-base.whatsAppTrigger",
       "typeVersion": 1,
       "position": [
-        -640,
-        672
+        -512,
+        592
       ],
       "webhookId": "a5cbd101-4642-406f-a3e3-e36b04a3056f",
       "credentials": {
@@ -150,40 +135,6 @@
           "name": "WhatsApp OAuth account"
         }
       }
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 4
-          },
-          "conditions": [
-            {
-              "id": "c1a2b3d4-e5f6-47a8-9b0c-1d2e3f4a5b6c",
-              "leftValue": "={{ $json.messages[0].from }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "exists",
-                "singleValue": true
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.4,
-      "position": [
-        -368,
-        672
-      ],
-      "id": "9f8e7d6c-5b4a-4321-8765-abcdef123456",
-      "name": "Es mensaje real?"
     },
     {
       "parameters": {
@@ -332,7 +283,7 @@
     },
     {
       "parameters": {
-        "content": "## Pipeline A — Ingesta Vectorial (Fuente #1)\nDescarga `tarifario_shaseki.md` desde Google Drive (OAuth2), extrae el texto, lo divide en chunks y genera embeddings con Cohere (`embed-multilingual-v3.0`) en el Vector Store en memoria (`clearStore: true`).",
+        "content": "## Pipeline A — Ingesta Vectorial (Fuente #1)\nDescarga `tarifario_shaseki.md` desde Google Drive (OAuth2), extrae el texto y genera embeddings con Cohere (`embed-multilingual-v3.0`) en el Vector Store en memoria (`clearStore: true`).",
         "height": 140,
         "width": 520,
         "color": 4
@@ -348,7 +299,7 @@
     },
     {
       "parameters": {
-        "content": "## Pipeline B — Atención WhatsApp + Control de Errores (Fuente #2)\n1. `Es mensaje real?` descarta notificaciones de estado (enviado/leído) de Meta.\n2. `valido si es texto` filtra stickers, audios e imágenes sin consumir tokens.\n3. `Shaseki Bot` (Gemini, T=0.2) consulta obligatoriamente `RAG` (`topK: 6`), clasifica Empresa/PyME/Particular y aplica Fallback si está fuera de alcance.",
+        "content": "## Pipeline B — Atención WhatsApp + Control de Errores (Fuente #2)\n1. `valido si es texto` filtra stickers, audios e imágenes sin consumir tokens.\n2. `Shaseki Bot` (Groq `openai/gpt-oss-20b`, T=0.2) consulta obligatoriamente `RAG` (`topK: 6`), clasifica Empresa/PyME/Particular y aplica Fallback si está fuera de alcance.",
         "width": 620,
         "color": 6
       },
@@ -363,9 +314,7 @@
     },
     {
       "parameters": {
-        "options": {
-          "temperature": 0.2
-        }
+        "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
@@ -383,6 +332,7 @@
       }
     }
   ],
+  "pinData": {},
   "connections": {
     "GO!": {
       "main": [
@@ -428,17 +378,6 @@
         ]
       ]
     },
-    "Text Splitter": {
-      "ai_textSplitter": [
-        [
-          {
-            "node": "DATALOADER",
-            "type": "ai_textSplitter",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Don't you forget about me": {
       "ai_memory": [
         [
@@ -465,23 +404,11 @@
       "main": [
         [
           {
-            "node": "Es mensaje real?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Es mensaje real?": {
-      "main": [
-        [
-          {
             "node": "valido si es texto",
             "type": "main",
             "index": 0
           }
-        ],
-        []
+        ]
       ]
     },
     "valido si es texto": {
@@ -547,9 +474,17 @@
       ]
     }
   },
-  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7269b9e8-f885-4b65-95bb-d5050ff0e3f9",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "e4e8230a1cab362e3d549b93d7e9e2dfa39f236d0ec67a900a5cd6dc4b2b5f9c"
-  }
+  },
+  "nodeGroups": [],
+  "id": "HUS9tHUhaHaMu3jE",
+  "tags": []
 }
