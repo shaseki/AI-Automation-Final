@@ -1,5 +1,4 @@
 {
-  "name": "Entrega Final | 12 de Noviembre 2026",
   "nodes": [
     {
       "parameters": {},
@@ -212,7 +211,7 @@
       "parameters": {
         "operation": "send",
         "phoneNumberId": "=1431351056730761",
-        "recipientPhoneNumber": "={{ $('Mensaje Entrante').first().json.messages[0].from.replace(/^549/, '54') }}",
+        "recipientPhoneNumber": "=={{ $('Mensaje Entrante').first().json.messages[0].from.replace(/^549/, '54') }}",
         "textBody": "={{ $json.output }}",
         "additionalFields": {}
       },
@@ -236,7 +235,7 @@
       "parameters": {
         "operation": "send",
         "phoneNumberId": "=1431351056730761",
-        "recipientPhoneNumber": "={{ $('Mensaje Entrante').first().json.messages[0].from.replace(/^549/, '54') }}",
+        "recipientPhoneNumber": "=={{ $('Mensaje Entrante').first().json.messages[0].from.replace(/^549/, '54') }}",
         "textBody": "=¡Hola! Por el momento nuestro asistente solo puede procesar consultas escritas en formato de texto. Por favor, escríbenos tu consulta para poder ayudarte.",
         "additionalFields": {}
       },
@@ -314,28 +313,24 @@
     },
     {
       "parameters": {
-        "model": "openai/gpt-oss-20b",
-        "options": {
-          "temperature": 0.2
-        }
+        "options": {}
       },
-      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
-      "typeVersion": 1,
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
       "position": [
         272,
         1104
       ],
       "id": "041c71ba-f9db-47b6-8d33-9294c0960f6e",
-      "name": "in the membrane",
+      "name": "Google Gemini Chat Model",
       "credentials": {
-        "groqApi": {
-          "id": "ftrHsyfJkpoHUGIf",
-          "name": "Groq account"
+        "googlePalmApi": {
+          "id": "HnKOXJ5QrAPOyGcv",
+          "name": "Google Gemini(PaLM) Api account 2"
         }
       }
     }
   ],
-  "pinData": {},
   "connections": {
     "GO!": {
       "main": [
@@ -465,7 +460,7 @@
         ]
       ]
     },
-    "in the membrane": {
+    "Google Gemini Chat Model": {
       "ai_languageModel": [
         [
           {
@@ -477,17 +472,9 @@
       ]
     }
   },
-  "active": false,
-  "settings": {
-    "executionOrder": "v1",
-    "binaryMode": "separate"
-  },
-  "versionId": "6f43063d-39e5-418a-a2f0-d78c5d8a6b60",
+  "pinData": {},
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "e4e8230a1cab362e3d549b93d7e9e2dfa39f236d0ec67a900a5cd6dc4b2b5f9c"
-  },
-  "nodeGroups": [],
-  "id": "HUS9tHUhaHaMu3jE",
-  "tags": []
+  }
 }
