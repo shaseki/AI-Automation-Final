@@ -314,20 +314,21 @@
     },
     {
       "parameters": {
+        "model": "openai/gpt-oss-20b",
         "options": {}
       },
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1.2,
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
       "position": [
-        272,
-        1104
+        256,
+        1072
       ],
-      "id": "041c71ba-f9db-47b6-8d33-9294c0960f6e",
-      "name": "Google Gemini Chat Model",
+      "id": "fb6233ca-1d50-4958-80c0-2a67335e7925",
+      "name": "Groq Chat Model",
       "credentials": {
-        "googlePalmApi": {
-          "id": "HnKOXJ5QrAPOyGcv",
-          "name": "Google Gemini(PaLM) Api account 2"
+        "groqApi": {
+          "id": "ftrHsyfJkpoHUGIf",
+          "name": "Groq account"
         }
       }
     }
@@ -462,7 +463,7 @@
         ]
       ]
     },
-    "Google Gemini Chat Model": {
+    "Groq Chat Model": {
       "ai_languageModel": [
         [
           {
@@ -479,7 +480,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "7269b9e8-f885-4b65-95bb-d5050ff0e3f9",
+  "versionId": "247423d3-693f-4a10-871c-0e46f290c2a3",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "e4e8230a1cab362e3d549b93d7e9e2dfa39f236d0ec67a900a5cd6dc4b2b5f9c"
