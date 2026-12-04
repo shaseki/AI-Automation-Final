@@ -3,7 +3,7 @@
 https://shaseki.github.io/AI-Automation-Final/
 
 **Autor:** Ariel Hernán Contini  
-**Arquitectura:** n8n + WhatsApp Business Cloud API + Google Drive + Groq Cloud (LPU) + Cohere Embeddings  
+**Arquitectura:** n8n + WhatsApp Business Cloud API + Google Drive + Groq Cloud (LPU) / Gemini PRO + Cohere Embeddings  
 
 ---
 
